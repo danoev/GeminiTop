@@ -22,7 +22,15 @@ The first question is whether the original radio can select and play the RoadTop
 - **REFERENCE ONLY** — [MBito lists AUX Enable for W176](https://mbito.app/pages/car-models/w176). [KUFATEC excludes code 522 from kit 45944](https://kufatec.com/en/kufatec-complete-set-aux-in-icon-activator-for-mercedes-benz-ntg5/45944). Their claims cover different products. Neither settles this radio. Treat other head units, including W205 HU5 examples, separately.
 - **UNKNOWN** — Exact coding support, a populated line-level input, independent stereo playback and the share of the delay caused by each stage. Current decision **hold further wiring and coding**.
 
-## Focused hardware and software investigation
+## Review result · genuine stereo AUX remains unproven
+
+The .61 request passes through a conditional dispatch. The local send routine can return zero without calling its transmitter. The receive side can pass a status byte to `auxActivationStateSig(int)`. We have no captured reply from the previous attempt. The sender logs its Boolean argument, and the inspected code does not establish an undo operation. Record the RoadTop request, any local status, radio acceptance, persisted readback and OEM selection separately.
+
+[MBito qualifies features by equipment](https://mbito.app/en-gb/pages/features/aux-enable). The available [Mercedes radio drawing](https://www.forum-mercedes.com/img/members/384/Schema-electrique-autoradio-NTG5-.pdf#page=11) and component references reviewed so far have yielded no verified stereo connector map for this revision. The 510/523 drawing cannot establish pins on 522. Whether the input circuitry is fitted remains unknown. We have no supporting evidence for using the CE Adapter Box setting as an AUX switch.
+
+**Next parked check, read only.** Record whether a connected vehicle scan offers AUX Enable, including restrictions and any restore information visible before applying. Record the factory MEDIA list, TEL and RADIO options, RoadTop audio settings, current phone destination and the device shown as the Bluetooth sender by Mercedes. Keep original screens private. Stop before spending credits or changing any setting. If absent after a valid scan, close this app route for that configuration. If present, seek support specific to `027207` and an independently verified signal path.
+
+## Remaining hardware and software questions
 
 | Question | Evidence that would advance the decision |
 |---|---|
@@ -34,6 +42,10 @@ The first question is whether the original radio can select and play the RoadTop
 **Decision rule.** An activation listing alone leaves AUX unproven. Matching radio support and a verified electrical path justify designing a reversible trial. Reserve “working” for isolated stereo playback. Reserve “unsupported” for positive evidence of an applicable exclusion or missing path, scoped to the exact product and revision. Do not infer either result from silence.
 
 ## If AUX cannot be established
+
+The existing factory wired CarPlay session is the first comparison. No independent MOST150 MEDIA input alongside DAB or compatible replacement with all required functions has been demonstrated for this setup. Before committing to downstream hardware, establish how much delay is already present at the RoadTop output if it is safely accessible. A different radio input cannot remove a delay already present there.
+
+For a future timing report, use a common clock and the same local playback trigger for each route. Record at least ten attempts per event where practical, report median, spread and misses, and identify the actual Bluetooth sender. Test prompt priority and recovery independently. Mark inaccessible outputs as unmeasured.
 
 Rank alternatives in parallel. For each give the exact part or interface, supported variant, audio direction, independent source selection, retention or losses, delay evidence, UK fitted cost with date, coding and recovery needs. Mark unverified items and disqualifiers explicitly.
 

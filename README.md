@@ -8,8 +8,8 @@
 
 | Track | What we know | Evidence we need next |
 |---|---|---|
-| [02 · Illumination](docs/workstreams/w176-illumination.md) | The cluster can stay bright while RoadTop dims. We traced one input in the installed v2.0.61 software. | A fresh observation of that input, or another available state, when the cluster changes with the lamps held steady. |
-| [03 · Audio](docs/workstreams/w176-audio.md) | A wired attempt and RoadTop’s AUX control have yet to produce verified factory AUX playback. | Evidence for a selectable source and physical stereo input on Panasonic code 522, plus alternatives retaining the factory amplifier and DAB. |
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | **Unresolved.** The .61 software has two paths for one illumination bit. Its source is unknown. | A decoder definition or timestamped values, including repeats, while the cluster changes with the lamps held steady. |
+| [03 · Audio](docs/workstreams/w176-audio.md) | **Unproven.** RoadTop has an activation request and a status signal. Panasonic acceptance and stereo playback remain open. | A matching HU5S1 `027207` result, connector drawing or measured route retaining Harman Kardon and DAB. |
 
 [01 · Platform](docs/workstreams/w176-platform.md) is parked. Stages 1–3 and the Stage 4A physical capture are complete within their original scopes. Stage 4B stopped before the controller ran. The two research tracks can proceed independently using existing evidence. Any vehicle change requires separate review.
 

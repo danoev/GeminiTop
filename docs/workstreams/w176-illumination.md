@@ -22,7 +22,28 @@ The [Stage 4A static trace](https://github.com/danoev/GeminiTop/blob/1d0b97e3584
 | Decision | The settings handler remembers true even when detection suppresses the night signal. False emits day. Manual selection and replay can change what a consumer sees. | A startup default, cached value or replay cannot identify a fresh sample. |
 | Output | The physical backlight, native theme and projection appearance are separately observable. | A phone theme change alone cannot validate a brightness correction. |
 
-## Focused Codex task
+## Review result · unresolved
+
+The installed .61 worker has a useful observation point. Assuming normal returns, all 1,024 structural paths enumerated through selector `0x24` reach the type `0x11` callback site once, including paths without a type 8 change. This count describes branches in the code. We have no measurement of how often the decoder sends the record, whether a receiver accepts it or how old its contents are. The type 8 debug call precedes the detection decision and covers changes only.
+
+The [Mercedes interior lighting reference GF82.20-P-2100KN](https://emdi.app/en-us/documents/gf8220p2100kn) identifies circuit **58d** as a lead for switch and symbol illumination. Its relationship to the LCD is unknown. Keep three questions separate. Does a value on the relevant vehicle network track the LCD? Does the fitted decoder receive and forward it? Does Linux see the current value? A passive vehicle trace alone can address only the first. The circuit designation supplies no CAN arbitration ID.
+
+**Next evidence needed from Road Top or a matching installation.** Identify the decoder profile, source, field, polarity, refresh policy, source age and loss behaviour. A useful read-only example would show two equal, newly received values before Headlamp Detection, with receipt times or a sequence counter. Identify any separately delivered LCD state. Matching .61 board, panel, release and recovery evidence is still outstanding.
+
+### Six observations that would separate the explanations
+
+Use a single continuous, time-aligned record. Keep rear DRL coding, the dimmer, saved levels and automatic detection fixed. Record actual lamps separately, including front DRLs, rear running lights, position lamps and dipped beams.
+
+| Window | Cluster LCD | Exterior lighting |
+|---|---|---|
+| F0 | Bright | Existing daylight configuration |
+| F1 | Still bright | Lamp change only. Record which circuits changed |
+| F2, F3 | Dim, bright | Same as F1 |
+| F4, F5 | Dim, bright | Same as F1 |
+
+Record a valid new reading in every stable window and cover the transitions without gaps. Keep source freshness separate from receipt time. If valid ILL stays high or low throughout F1–F5, it missed four LCD transitions. Report that even if ILL also stayed unchanged across F0–F1. In that case the lamp control did not identify the source. Missing receipts or uncertain validity leave the comparison inconclusive. No such synchronised run has been captured.
+
+## Remaining software questions
 
 1. Reuse the installed trace. Seek an existing supported read-only view, log or decoder specification showing the input before Headlamp Detection and how to recognise a newly received value even when unchanged. Check other already delivered inputs only where they could distinguish the same-lamp cases. Identify missing installed modules and the matching stock release and recovery procedure.
 2. Establish what existing evidence covers in the comparison below. For each gap, specify the smallest passive stationary observation that would distinguish competing explanations. Use the real cluster as the reference. A timestamp on an old cache read is insufficient.
