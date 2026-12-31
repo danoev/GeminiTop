@@ -48,7 +48,7 @@ The project must not assume that other Mercedes RoadTop installations share the 
 | Stage 3 | COMPLETE | One specific inert ARMHF probe executed once |
 | Stage 4A v5 | COMPLETE | Installed topology capture and 22 verified checksums |
 | Stage 4B | BLOCKED | The wrapper stopped before the controller ran. No residency result. |
-| [02 · Illumination](docs/workstreams/w176-illumination.md) | IN PROGRESS | Offline trace complete. Establish what the decoder sends, how to verify a fresh sample and whether it follows the cluster LCD |
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | IN PROGRESS | Offline review complete. Compare display recovery with lamps held steady. Separately establish access to accepted .61 records before filtering |
 | [03 · Audio](docs/workstreams/w176-audio.md) | IN PROGRESS | Initial review complete. Verify variant support and electrical input separately. Matched delay measurements remain outstanding |
 | Compatibility layer and deployment | PLANNED | Separate decisions after review, recovery planning and validation |
 

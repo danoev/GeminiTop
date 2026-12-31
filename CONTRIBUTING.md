@@ -91,7 +91,7 @@ Unknown values should remain UNKNOWN until evidence exists.
 
 | Pick one | High-value contribution |
 |---|---|
-| [02 · Illumination](docs/workstreams/w176-illumination.md) | A documented cluster sensor position, decoder input definition or observation that separates a fresh sample from replay while the lamps stay on |
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | A redacted timeline of both displays with actual lamp states, or a verified way to observe new .61 illumination records including repeats. Report which evidence you have. |
 | [03 · Audio](docs/workstreams/w176-audio.md) | A matching radio diagram, exact hardware and coding evidence, isolated stereo playback, a negative test with controls, or a measured replacement installation with retained functions |
 
 Use the [research finding template](.github/ISSUE_TEMPLATE/research-finding.md) or [hardware report](.github/ISSUE_TEMPLATE/hardware-report.md). Submit one sanitised Markdown report by pull request to **danoev/GeminiTop**. While this update is in review you can also post the report in the documentation PR discussion. Other variants are welcome with their differences identified.

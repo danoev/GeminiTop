@@ -8,7 +8,7 @@
 
 | Track | What we know | Evidence we need next |
 |---|---|---|
-| [02 · Illumination](docs/workstreams/w176-illumination.md) | **Unresolved.** The .61 software has two paths for one illumination bit. Its source is unknown. | A decoder definition or timestamped values, including repeats, while the cluster changes with the lamps held steady. |
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | **Unresolved.** We found where .61 accepts illumination records. We have no live trace. | A timed comparison of both displays as the cluster brightens with lamps held steady. A separate input trace must include unchanged arrivals. |
 | [03 · Audio](docs/workstreams/w176-audio.md) | **Unproven.** RoadTop has an activation request and a status signal. Panasonic acceptance and stereo playback remain open. | A matching HU5S1 `027207` result, connector drawing or measured route retaining Harman Kardon and DAB. |
 
 [01 · Platform](docs/workstreams/w176-platform.md) is parked. Stages 1–3 and the Stage 4A physical capture are complete within their original scopes. Stage 4B stopped before the controller ran. The two research tracks can proceed independently using existing evidence. Any vehicle change requires separate review.

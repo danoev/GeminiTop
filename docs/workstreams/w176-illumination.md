@@ -28,41 +28,43 @@ The installed .61 worker has a useful observation point. Assuming normal returns
 
 The [Mercedes interior lighting reference GF82.20-P-2100KN](https://emdi.app/en-us/documents/gf8220p2100kn) identifies circuit **58d** as a lead for switch and symbol illumination. Its relationship to the LCD is unknown. Keep three questions separate. Does a value on the relevant vehicle network track the LCD? Does the fitted decoder receive and forward it? Does Linux see the current value? A passive vehicle trace alone can address only the first. The circuit designation supplies no CAN arbitration ID.
 
-**Next evidence needed from Road Top or a matching installation.** Identify the decoder profile, source, field, polarity, refresh policy, source age and loss behaviour. A useful read-only example would show two equal, newly received values before Headlamp Detection, with receipt times or a sequence counter. Identify any separately delivered LCD state. Matching .61 board, panel, release and recovery evidence is still outstanding.
+## What to observe next
 
-### Six observations that would separate the explanations
+**Two questions remain open.** Does the RoadTop visibly brighten again when the cluster does? Does Linux receive a corresponding change? Each can be investigated independently. No manufacturer response is needed to start.
 
-Use a single continuous, time-aligned record. Keep rear DRL coding, the dimmer, saved levels and automatic detection fixed. Record actual lamps separately, including front DRLs, rear running lights, position lamps and dipped beams.
+### Visible behaviour while parked
 
-| Window | Cluster LCD | Exterior lighting |
-|---|---|---|
-| F0 | Bright | Existing daylight configuration |
-| F1 | Still bright | Lamp change only. Record which circuits changed |
-| F2, F3 | Dim, bright | Same as F1 |
-| F4, F5 | Dim, bright | Same as F1 |
+Use one uninterrupted shot of the cluster centre LCD and RoadTop. Keep the phone still with focus and exposure locked. Keep an unchanged area of the same native screen visible. Record both saved brightness levels, rear DRL coding and the dimmer position. For the automatic comparison, Headlamp Detection must already be enabled with no manual override. Leave these settings alone.
 
-Record a valid new reading in every stable window and cover the transitions without gaps. Keep source freshness separate from receipt time. If valid ILL stays high or low throughout F1–F5, it missed four LCD transitions. Report that even if ILL also stayed unchanged across F0–F1. In that case the lamp control did not identify the source. Missing receipts or uncertain validity leave the comparison inconclusive. No such synchronised run has been captured.
+| Window | Cluster LCD | Actual exterior lamps | Observation |
+|---|---|---|---|
+| F0 | Bright | Usual daylight configuration | Record baseline brightness and colours |
+| F1 | Still bright | Lamp change only, if observed | Does the RoadTop dim while the LCD stays bright? |
+| F2 and F3 | Dim, then bright | Hold F1 | Does the RoadTop dim and recover? Record the relative times |
+| F4 and F5 | Dim, then bright again | Hold F1 | Does the response repeat? |
 
-## Remaining software questions
+Have an observer note front DRLs, rear running lights, position lamps, dipped beams and any other active lamps or intensity changes on the same timeline. Mark unseen states unknown. A switch position alone cannot verify them. End the comparison if the unit wakes, an override occurs, the lamps change during a cycle or the view changes. Keep partial observations and label the missing windows. Do not combine different runs.
 
-1. Reuse the installed trace. Seek an existing supported read-only view, log or decoder specification showing the input before Headlamp Detection and how to recognise a newly received value even when unchanged. Check other already delivered inputs only where they could distinguish the same-lamp cases. Identify missing installed modules and the matching stock release and recovery procedure.
-2. Establish what existing evidence covers in the comparison below. For each gap, specify the smallest passive stationary observation that would distinguish competing explanations. Use the real cluster as the reference. A timestamp on an old cache read is insufficient.
-3. Trace input, first sample, detection gate, replay, manual override, saved preset, backlight and projection separately. Design the smallest correction to the existing software at the first demonstrated divergence. Use synthetic data for host regression tests and label it as such.
+A single recovery can document a visible response. If the RoadTop stays dim, report how long the LCD was bright before recording ended. If only colours change, leave panel brightness unknown. Neither outcome identifies the input or proves a backlight command. Keep the video private and share a redacted timeline.
 
-| Comparison to document | What it distinguishes |
-|---|---|
-| Bright → dim → bright with exterior lamps and settings fixed | Whether the input contains the desired information in both directions |
-| Lamp change with the cluster still bright | False night selection triggered solely by exterior lighting |
-| Start, wake, manual override, disable and re-enable detection | Missed initialisation, stale replay or a policy error |
-| OEM view, native view, projection reconnect and reverse camera return | Backlight selection versus a theme or mode restoration error |
+### Evidence at the Linux receiver
+
+The installed .61 code checks a record before publishing it to the queue. For selector `0x24`, the second payload byte carries the ILL bit. The most useful observation would preserve the accepted bytes before the worker filters changes. **Access remains unverified.** The archived Qt call can report a handled change before Headlamp Detection. We found no retained example or verified export. Silence cannot establish a steady value.
+
+- Evidence for a positive change can be useful on its own. Establish the event's origin, timing and session. Exclude initialisation, manual selection and replay. A handler timestamp may be later than receipt.
+- For repeated values, require the actual length of the incoming payload, at least two valid bytes, receipt time and independent sequence or coverage evidence. The fixed two-byte callback length alone cannot establish the incoming length. Two equal arrivals demonstrate local repetition. The decoder could still be repeating old information.
+- To count missed transitions, cover the intervals between stable windows, check losses and resets, bound the clock error and report producer age separately. A locally constant bit over F1–F5 misses four LCD changes in that record. If it was also constant from F0 to F1, the lamp control supplies no evidence that the bit follows the lamps.
+- Keep missing, stale or replayed records distinct from constant values. Host tests exercise these cases with synthetic data. No synchronised input and display comparison has been captured.
+
+A vehicle-side trace can identify a candidate on the observed network. Establish the fitted decoder, signal path and Linux receipt independently. A connector photograph or a nominal listen-only setting cannot establish electrical compatibility or silence.
 
 ## Decision and stop conditions
 
-- If fresh input tracks the cluster, identify the first downstream disagreement. Test the implicated gate, replay or display consumer in isolation.
+- If fresh input tracks the cluster, identify the first downstream disagreement. Check the initial sample, detection gate, manual state, replay, preset choice and panel command in order. Test startup, wake, detection re-enable, projection reconnect and camera return separately.
 - If the existing bit tracks lamps, require a separately validated value available to Linux before designing a new automatic selector. Preserve manual mode, configured levels and stock fallback for stale or missing data.
-- If observed histories are indistinguishable, record the missing decoder information. If observations lack freshness, keep the result **UNKNOWN**. Inversion, a clock or a fixed delay cannot recover missing state.
+- If only one bit stays constant, check for other available inputs. Ruling out a deterministic correction requires identical complete input histories, timing and initial state that demand different outputs. Missing freshness evidence leaves the result **UNKNOWN**.
 
-**Deliver** a source map, timestamped comparison or gap table, decision, host tests and the smallest next evidence request. Leave the separate A4 USB diagnostic package unarmed. It targets downstream settings libraries and log configuration and cannot directly observe the incoming bit. No live UART reader, vehicle commands, flashed file, service or target experiment belongs in this task.
+Preserve manual choice, both saved levels, genuine night dimming, projection and camera return. Matching board, panel, stock release and recovery evidence remain open requirements for deployment. Leave the separate A4 USB diagnostic package unarmed. It targets downstream settings libraries and log configuration and cannot directly observe the incoming bit. No live UART reader, vehicle commands, flashed file, service or target experiment belongs in this task.
 
 ## Contribute a result
 
