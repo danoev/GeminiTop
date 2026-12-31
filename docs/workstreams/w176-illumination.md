@@ -32,6 +32,22 @@ The [Mercedes interior lighting reference GF82.20-P-2100KN](https://emdi.app/en-
 
 **Two questions remain open.** Does the RoadTop visibly brighten again when the cluster does? Does Linux receive a corresponding change? Each can be investigated independently. No manufacturer response is needed to start.
 
+### Locate the final link
+
+Use existing installation records to follow the loom from the radio to the display. Identify the part and revision of each intervening box. Then look for a matched assembly drawing or existing board image tracing the microcontroller (MCU), Linux processor and any signal converter between them. The key question is whether **both directions of the final MCU–Linux exchange** are independently observable. A visible decoder cable may be upstream of that exchange. A product name, wire colour or serial port setting cannot identify its endpoints.
+
+- If both directions are documented and externally accessible, submit the evidence for a separate electrical and safety review.
+- If the final link is demonstrably enclosed and inaccessible, review whether Linux can expose consistent queue entries without stopping the application or missing a queue wrap.
+- If the evidence runs out, identify the single missing view or drawing. Keep accessibility unknown. No new disassembly, probing or purchase is needed for this review.
+
+### What a reply could establish
+
+Round 3 found that the installed .61 reader publishes the queue index for a valid record, attempts a one-byte `0xFF` reply and then signals the worker. On an integrity failure it attempts `0xF0` without publishing. The code does not check whether the write succeeds. Both replies are shared by all selectors and carry no sequence number.
+
+For example, suppose a valid illumination record and an unrelated valid record arrive before a single success reply. Either write could have been lost or delayed. Unless independent evidence rules out one explanation, **both publication outcomes remain unknown**. Test this case offline with synthetic events. Include prior replies, retries, other writers, embedded bytes, incomplete writes and gaps. Never assign a reply by proximity alone.
+
+Only use a reply if the final link is verified, the recorder can distinguish both directions and every plausible explanation attributes that reply to the same record. A unique success can then bound queue publication between the start of the last inbound integrity symbol and the start of the outgoing reply. Expand that interval for clock, sampling and transport uncertainty. Leave timing unknown if the uncertainty is unbounded. A unique failure identifies one rejected attempt. Silence is inconclusive. Neither reply proves that the worker acted on the record or that the display changed.
+
 ### Visible behaviour while parked
 
 Use one uninterrupted shot of the cluster centre LCD and RoadTop. Keep the phone still with focus and exposure locked. Keep an unchanged area of the same native screen visible. Record both saved brightness levels, rear DRL coding and the dimmer position. For the automatic comparison, Headlamp Detection must already be enabled with no manual override. Leave these settings alone.
@@ -52,7 +68,7 @@ A single recovery can document a visible response. If the RoadTop stays dim, rep
 The installed .61 code checks a record before publishing it to the queue. For selector `0x24`, the second payload byte carries the ILL bit. The most useful observation would preserve the accepted bytes before the worker filters changes. **Access remains unverified.** The archived Qt call can report a handled change before Headlamp Detection. We found no retained example or verified export. Silence cannot establish a steady value.
 
 - Evidence for a positive change can be useful on its own. Establish the event's origin, timing and session. Exclude initialisation, manual selection and replay. A handler timestamp may be later than receipt.
-- For repeated values, require the actual length of the incoming payload, at least two valid bytes, receipt time and independent sequence or coverage evidence. The fixed two-byte callback length alone cannot establish the incoming length. Two equal arrivals demonstrate local repetition. The decoder could still be repeating old information.
+- For repeated values, require the actual length of the incoming payload, two validated bytes from a 2–50 byte payload, timing bounds and independent sequence or coverage evidence. The fixed two-byte callback length alone cannot establish the incoming length. Two independently accepted records with the same ILL bit demonstrate local repetition. Qualifying the extraction also requires an independently accepted opposite bit in the same uninterrupted session. The decoder could still be repeating old information.
 - To count missed transitions, cover the intervals between stable windows, check losses and resets, bound the clock error and report producer age separately. A locally constant bit over F1–F5 misses four LCD changes in that record. If it was also constant from F0 to F1, the lamp control supplies no evidence that the bit follows the lamps.
 - Keep missing, stale or replayed records distinct from constant values. Host tests exercise these cases with synthetic data. No synchronised input and display comparison has been captured.
 
@@ -64,7 +80,7 @@ A vehicle-side trace can identify a candidate on the observed network. Establish
 - If the existing bit tracks lamps, require a separately validated value available to Linux before designing a new automatic selector. Preserve manual mode, configured levels and stock fallback for stale or missing data.
 - If only one bit stays constant, check for other available inputs. Ruling out a deterministic correction requires identical complete input histories, timing and initial state that demand different outputs. Missing freshness evidence leaves the result **UNKNOWN**.
 
-Preserve manual choice, both saved levels, genuine night dimming, projection and camera return. Matching board, panel, stock release and recovery evidence remain open requirements for deployment. Leave the separate A4 USB diagnostic package unarmed. It targets downstream settings libraries and log configuration and cannot directly observe the incoming bit. No live UART reader, vehicle commands, flashed file, service or target experiment belongs in this task.
+Preserve manual choice, both saved levels, genuine night dimming, projection and camera return. Matching board, panel, stock release and recovery evidence remain open requirements for deployment. Leave the separate A4 USB diagnostic package unarmed. It targets downstream settings libraries and log configuration and cannot directly observe the incoming bit. A proposed revision would identify the running application's logging destination, loaded libraries and relevant kernel capabilities. That metadata alone cannot establish repeat reception. No live UART reader, vehicle commands, flashed file, service or target experiment belongs in this task.
 
 ## Contribute a result
 

@@ -91,7 +91,7 @@ Unknown values should remain UNKNOWN until evidence exists.
 
 | Pick one | High-value contribution |
 |---|---|
-| [02 · Illumination](docs/workstreams/w176-illumination.md) | A redacted timeline of both displays with actual lamp states, or a verified way to observe new .61 illumination records including repeats. Report which evidence you have. |
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | A redacted account of an existing, revision-matched drawing or installation showing the display, loom, any decoder and both ends of the MCU–Linux link. Partial views are useful if gaps are labelled. A timeline of both displays and actual lamp states is independently useful. |
 | [03 · Audio](docs/workstreams/w176-audio.md) | A redacted sender check and tap-to-sound results with trigger, route, wait, uncertainty, spread and missed or clipped starts. Matching HU5S1 `027207` evidence for software or the physical input is also useful. |
 
 Use the [research finding template](.github/ISSUE_TEMPLATE/research-finding.md) or [hardware report](.github/ISSUE_TEMPLATE/hardware-report.md). Submit one sanitised Markdown report by pull request to **danoev/GeminiTop**. While this update is in review you can also post the report in the documentation PR discussion. Other variants are welcome with their differences identified.
