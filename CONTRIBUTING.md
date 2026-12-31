@@ -92,7 +92,7 @@ Unknown values should remain UNKNOWN until evidence exists.
 | Pick one | High-value contribution |
 |---|---|
 | [02 · Illumination](docs/workstreams/w176-illumination.md) | A redacted account of an existing, revision-matched drawing or installation showing the display, loom, any decoder and both ends of the MCU–Linux link. Partial views are useful if gaps are labelled. A timeline of both displays and actual lamp states is independently useful. |
-| [03 · Audio](docs/workstreams/w176-audio.md) | A redacted sender check and tap-to-sound results with trigger, route, wait, uncertainty, spread and missed or clipped starts. Matching HU5S1 `027207` evidence for software or the physical input is also useful. |
+| [03 · Audio](docs/workstreams/w176-audio.md) | A single redacted playback record helps. Include iPhone destination, active Mercedes MEDIA source and device, RoadTop BT setting, projection host and any USB leads or converter. Label unobserved fields. A timed pilot is welcome separately. Keep recordings, saved sessions and device names private. |
 
 Use the [research finding template](.github/ISSUE_TEMPLATE/research-finding.md) or [hardware report](.github/ISSUE_TEMPLATE/hardware-report.md). Submit one sanitised Markdown report by pull request to **danoev/GeminiTop**. While this update is in review you can also post the report in the documentation PR discussion. Other variants are welcome with their differences identified.
 

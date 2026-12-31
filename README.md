@@ -9,7 +9,7 @@
 | Track | What we know | Evidence we need next |
 |---|---|---|
 | [02 · Illumination](docs/workstreams/w176-illumination.md) | **Unresolved.** Static review found a possible way to confirm when .61 accepts a record. No live trace exists. | Evidence showing where the MCU connects to Linux on the fitted assembly. Separately, compare display recovery with actual lamps held steady. |
-| [03 · Audio](docs/workstreams/w176-audio.md) | **Quadlock AUX paused.** The code 522 drawing shows no analogue stereo connection. The cause of the delay is unknown. | Identify the playing Bluetooth device and compare tap-to-sound times with factory wired CarPlay. |
+| [03 · Audio](docs/workstreams/w176-audio.md) | **Offline timing tool tested on synthetic signals.** The sender and in-car delay are unknown. Quadlock AUX remains paused. | Record the active source during one uninterrupted session. Once confirmed, check one iPhone Play tap and the speaker response on a single recording. |
 
 [01 · Platform](docs/workstreams/w176-platform.md) is parked. Stages 1–3 and the Stage 4A physical capture are complete within their original scopes. Stage 4B stopped before the controller ran. The two research tracks can proceed independently using existing evidence. Any vehicle change requires separate review.
 

@@ -49,7 +49,7 @@ The project must not assume that other Mercedes RoadTop installations share the 
 | Stage 4A v5 | COMPLETE | Installed topology capture and 22 verified checksums |
 | Stage 4B | BLOCKED | The wrapper stopped before the controller ran. No residency result. |
 | [02 · Illumination](docs/workstreams/w176-illumination.md) | IN PROGRESS | Round 3 static review complete. Locate the final MCU–Linux link from existing assembly evidence and test reply attribution offline. The parked display comparison can proceed separately |
-| [03 · Audio](docs/workstreams/w176-audio.md) | IN PROGRESS | Round 2 drawing review complete. Conventional AUX paused. Verify the media sender, check one recording and compare the current route with factory wired CarPlay |
+| [03 · Audio](docs/workstreams/w176-audio.md) | IN PROGRESS | Round 3 offline analyser checked. Confirm the live source, then qualify one tap-to-sound recording before comparing routes. No vehicle measurements yet. Conventional AUX paused. |
 | Compatibility layer and deployment | PLANNED | Separate decisions after review, recovery planning and validation |
 
 The two investigations share an installed baseline. Neither waits for the other or for Stage 4B. Keep physical experiments separate so one change cannot mask another. The [platform record](docs/workstreams/w176-platform.md) distinguishes reports from files available on this branch.
