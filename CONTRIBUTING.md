@@ -87,34 +87,18 @@ Unknown values should remain UNKNOWN until evidence exists.
 
 # Current project priorities
 
-The current engineering priorities are broadly:
+**31 December 2026.** Stages 1–3 and the Stage 4A capture are complete within scope. Stage 4B is parked. Contributors can advance either investigation with evidence they already have.
 
-```text
-Mercedes firmware reference analysis
-                +
-       Stage 1 target baseline
-                |
-                v
-       Stage 2 platform / ABI
-                |
-                v
-       Stage 3 native execution
-                |
-       +--------+--------+
-       |                 |
-       v                 v
- Stage 4A topology  Stage 4B residency
-       |                 |
-       +--------+--------+
-                |
-                v
-   Mercedes compatibility layer
-                |
-                v
-   future GeminiTop deployment
-```
+| Pick one | High-value contribution |
+|---|---|
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | A documented cluster sensor position, decoder input definition or observation that separates a fresh sample from replay while the lamps stay on |
+| [03 · Audio](docs/workstreams/w176-audio.md) | A matching radio diagram, exact hardware and coding evidence, isolated stereo playback, a negative test with controls, or a measured replacement installation with retained functions |
 
-Contributions which help establish the hardware baseline, improve safe tooling, document findings, or isolate vehicle-specific behaviour are especially useful.
+Use the [research finding template](.github/ISSUE_TEMPLATE/research-finding.md) or [hardware report](.github/ISSUE_TEMPLATE/hardware-report.md). Submit one sanitised Markdown report by pull request to **danoev/GeminiTop**. While this update is in review you can also post the report in the documentation PR discussion. Other variants are welcome with their differences identified.
+
+Include the track, target revisions, source or method, what changed, what stayed constant, result, evidence class and what would disprove it. Separate observations from inference. List unknowns explicitly. Use relative times. A useful failure says which step failed and how the other steps were checked.
+
+Remove VINs, serial numbers, registrations, faces, location, timestamps that identify a journey, device IDs and personal data. Keep firmware, raw logs and vehicle dumps private. Link to authorised documentation with page or drawing references. No new vehicle experiment is needed to contribute.
 
 ---
 

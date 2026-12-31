@@ -4,20 +4,16 @@
 
 ## Project status
 
-**Early development / reverse-engineering phase.**
+**31 December 2026 · Two research tracks are open for contributions.** This is an engineering fork. There is no supported Mercedes install yet.
 
-This repository is not currently a plug-and-play Mercedes GeminiTop release.
+| Track | What we know | Evidence we need next |
+|---|---|---|
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | The cluster can stay bright while RoadTop dims. We traced one input in the installed v2.0.61 software. | A fresh observation of that input, or another available state, when the cluster changes with the lamps held steady. |
+| [03 · Audio](docs/workstreams/w176-audio.md) | A wired attempt and RoadTop’s AUX control have yet to produce verified factory AUX playback. | Evidence for a selectable source and physical stereo input on Panasonic code 522, plus alternatives retaining the factory amplifier and DAB. |
 
-Stages 1 and 2 established the installed W176 platform and ABI. On 2026-09-27,
-the exact independently reviewed Stage-3 ARMHF probe also executed natively
-from removable USB and returned zero. Native USB execution is physically proven
-at that narrow boundary; persistent installation and the full GeminiTop runtime
-remain separate future milestones.
+[01 · Platform](docs/workstreams/w176-platform.md) is parked. Stages 1–3 and the Stage 4A physical capture are complete within their original scopes. Stage 4B stopped before the controller ran. The two research tracks can proceed independently using existing evidence. Any vehicle change requires separate review.
 
-The immediate goal is to understand the installed RoadTop hardware and software
-safely, establish its exact characteristics, and develop a Mercedes-Benz
-compatibility layer based on target evidence. Support for other Mercedes-Benz
-vehicles, NTG generations, screens, boards, MCUs, or firmware is not assumed.
+**Contributors** can [share a redacted result](CONTRIBUTING.md#current-project-priorities), including a failed attempt. Each brief lists the observations that make a report useful.
 
 The initial reference implementation and current primary development target is
 a RoadTop S7-QA Linux display installed in a Mercedes-Benz W176 A45 AMG using
@@ -105,7 +101,7 @@ Those characteristics are treated as target evidence rather than universal const
 
 ## Current engineering workstreams
 
-### 1. RoadTop platform identification and patchability
+### 01 · RoadTop platform identification and patchability
 
 Before enabling the GeminiTop runtime on the Mercedes target, the installed
 unit was characterised through three independently reviewed steps:
@@ -161,7 +157,7 @@ docs/platform/w176-stage3-physical-evidence.md
 
 ---
 
-### 2. Mercedes firmware analysis
+#### Mercedes firmware analysis
 
 A Mercedes S7-QA firmware archive is being analysed offline:
 
@@ -197,63 +193,13 @@ Proprietary firmware archives and extracted firmware files are intentionally exc
 
 ---
 
-### 3. Audio / CarPlay / MOST
+### 02 · Instrument cluster and display brightness
 
-One major goal of the project is improving the audio path between RoadTop CarPlay and the factory Mercedes audio system.
+The goal is to select the RoadTop’s saved day or night brightness automatically with the centre LCD of the W176 cluster, including in daylight with rear DRLs or dipped beams on. The [illumination brief](docs/workstreams/w176-illumination.md) separates input, software decision, panel brightness and projection theme.
 
-The development vehicle retains:
+### 03 · Audio, CarPlay and MOST
 
-- NTG5*1;
-- the factory external MOST audio architecture;
-- factory amplifier;
-- factory speakers and vehicle controls.
-
-Current investigation includes:
-
-- RoadTop CarPlay audio routing;
-- `Use Car's BT Channel`;
-- media / navigation / Siri / telephone audio;
-- RoadTop audio-focus behaviour;
-- identifying the RoadTop's local low-latency audio endpoint;
-- integration with the factory Mercedes MOST audio path.
-
-A longer-term experimental route is the investigation of the factory DAB audio source boundary as a possible reversible RoadTop-to-OEM digital audio injection point.
-
-This work is still exploratory.
-
-See:
-
-```text
-docs/workstreams/
-```
-
----
-
-### 4. Mercedes illumination / day-night behaviour
-
-The RoadTop currently switches between its saved Day and Night brightness levels according to a translated vehicle illumination state.
-
-Static analysis of the Mercedes reference firmware has identified the RoadTop-side mechanism:
-
-```text
-HcCar type 8
-
-0x17 -> illumination true / night
-0x18 -> illumination false / day
-```
-
-This Boolean ultimately controls:
-
-- RoadTop Day/Night state;
-- the saved Day and Night dimmer levels;
-- CarPlay night mode;
-- Android Auto night mode where supported.
-
-The current investigation is focused on identifying the Mercedes-side state that should drive this behaviour.
-
-The desired behaviour is for RoadTop to follow the same effective **day/night decision used by the OEM Mercedes displays**, rather than simply changing to night mode whenever sidelights or dipped headlights are active.
-
-No Mercedes CAN arbitration ID has yet been established for that state.
+The goal is responsive RoadTop audio with factory Harman Kardon, controls and independently selectable DAB. The [audio brief](docs/workstreams/w176-audio.md) starts with Panasonic AUX, distinguishes the RoadTop output from the Mercedes input and specifies what a replacement or independent interface would have to preserve. Donor tuner modification is deferred.
 
 ---
 
@@ -426,28 +372,7 @@ brew install squashfs
 
 ## Current roadmap
 
-The completed evidence sequence and next guarded steps are:
-
-```text
-Stage 1 — shell execution and target baseline       COMPLETE
-Stage 2 — installed platform and ABI capture        COMPLETE
-Stage 3 — project ARMHF native USB execution        COMPLETE
-                         |
-             +-----------+-----------+
-             v                       v
-Stage 4A — CAN/MCU topology   Stage 4B — residency proof
-        separate review              separate review
-             +-----------+-----------+
-                         v
-            Mercedes compatibility layer
-                         |
-                         v
-              future GeminiTop runtime
-```
-
-The next physical candidates remain metadata-only topology discovery and a
-separate minimal persistent-residency proof. Neither is authorised merely by
-the Stage-3 result.
+See the [roadmap](ROADMAP.md#high-level-roadmap) for completed milestones, live questions and stop conditions. Historical probe instructions describe individual experiments. They do not approve repeat runs, installation or firmware changes.
 
 ---
 

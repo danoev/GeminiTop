@@ -62,32 +62,20 @@ maintained in `docs/platform/w176-patchability.md`.
   framebuffer pixel semantics beyond the captured channel metadata, and
   unobserved feature flags.
 
-## B. Audio / MOST
+## Platform status on 31 December 2026
 
-- REFERENCE ONLY: GeminiTop's current audio backend uses `libaudio` and a
-  `QtOutput`/`alternative` track on the original unit.
-- UNKNOWN: which CarPlay audio endpoint the W176 unit uses.
-- UNKNOWN: the exact effect of `Use Car BT` on routing and call/media behavior.
-- UNKNOWN: audio-focus ownership and transitions among OEM, CarPlay, Bluetooth,
-  and auxiliary sources.
-- UNKNOWN: the physical Roadtop output feeding the vehicle.
-- UNKNOWN: the relationship among DAB, MOST, the head unit, and Roadtop audio.
+These are project findings. Later work includes separate development branches and private hardware evidence. The archive, proprietary binaries and unmerged implementation work are excluded from this documentation update.
 
-No audio-routing patch or MCU command belongs in the common-platform phase.
+- **CONFIRMED** — Stage 4A v5 recorded `COMPLETE`, zero mandatory failures and one optional finding. The archived checksum list passed 22/22. The [installed MCU library trace](https://github.com/danoev/GeminiTop/blob/1d0b97e3584b45b0f44b79a3abdee49ebb4528b1/docs/platform/w176-installed-mcu-static-trace.md) documents the input binary and the earlier analysis.
+- **CONFIRMED** — The 7 October sealed Stage 4B result was `INCOMPLETE` with `reason=swap_gate_failed` and `controller_exit=none`. The wrapper stopped before the controller ran.
+- **UNKNOWN** — Whether swap can write back under the intended conditions and whether the reviewed executable remains stable through use. An idle swap snapshot or evidence that a kernel feature is built in does not settle either question. Stage 4B stays parked.
+- **CONFIRMED** — The separate illumination USB Diagnostic Diff v1 (A4) package passed 16/16 host manifest checks. A4 and the completed Stage 4A capture are different experiments. A4 remains unarmed. No validated A4 vehicle return is recorded.
 
-## C. Illumination
+## Active research
 
-- REFERENCE ONLY: the investigation vocabulary includes HcCar type 8,
-  `0x17`/`0x18` internal illumination Boolean candidates, and `DayNightMode`.
-- INFERENCE: UI day/night state may have both an internal Roadtop source and an
-  OEM Mercedes source; their relationship must be measured.
-- UNKNOWN: message direction, semantics, timing, transport, and whether the
-  installed W176/NTG5 unit exposes the same path.
+[02 · Illumination](w176-illumination.md) and [03 · Audio](w176-audio.md) can use the same baseline independently. Preserve installed .61 and all evidence. Return separate findings with their limits. Any later shared change needs one agreed baseline, an independent review, a reversible procedure and a way to attribute results to a single change.
 
-No CAN transmission, MCU command, illumination patch, or forced day/night value
-is authorized in this phase.
-
-## Still blocked after physical Stage-3 completion
+## Still blocked
 
 - treating the narrow Stage-3 success as approval for arbitrary native code,
   persistent installation, boot persistence, or stock-process modification;

@@ -40,43 +40,19 @@ The project must not assume that other Mercedes RoadTop installations share the 
 
 # High-level roadmap
 
-```text
-Phase 0 — Reference research
-            COMPLETE
-               |
-               v
-Phase 1 — Safe Stage-1 target probe
-            COMPLETE
-               |
-               v
-Phase 2 — Installed v2.0.61 target capture
-            COMPLETE
-               |
-               v
-Phase 3 — Native ARMHF USB execution
-            COMPLETE
-               |
-        +------+------+
-        |             |
-        v             v
-Phase 4A          Phase 4B
-CAN/MCU topology  Residency proof
-  PLANNED           PLANNED
-        |             |
-        +------+------+
-               |
-               v
-Phase 5 — Mercedes compatibility layer
-            PLANNED
-               |
-               v
-Phase 6 — Safe GeminiTop runtime
-            PLANNED
-               |
-               v
-Phase 7 — Additional Mercedes targets
-            EXPLORATORY
-```
+**31 December 2026 · W176 facelift, NTG5\*1, S7-QA v2.0.61**
+
+| Work | State | What it establishes |
+|---|---|---|
+| Stages 1–2 | COMPLETE | Target baseline and selected installed platform and ABI evidence |
+| Stage 3 | COMPLETE | One specific inert ARMHF probe executed once |
+| Stage 4A v5 | COMPLETE | Installed topology capture and 22 verified checksums |
+| Stage 4B | BLOCKED | The wrapper stopped before the controller ran. No residency result. |
+| [02 · Illumination](docs/workstreams/w176-illumination.md) | IN PROGRESS | Determine if the installed software can observe and act on the effective cluster display state |
+| [03 · Audio](docs/workstreams/w176-audio.md) | IN PROGRESS | Determine whether native analogue AUX is usable and rank alternatives against measured latency and retained features |
+| Compatibility layer and deployment | PLANNED | Separate decisions after review, recovery planning and validation |
+
+The two investigations share an installed baseline. Neither waits for the other or for Stage 4B. Keep physical experiments separate so one change cannot mask another. The [platform record](docs/workstreams/w176-platform.md) distinguishes reports from files available on this branch.
 
 ---
 
@@ -207,88 +183,18 @@ See `docs/platform/w176-stage3-physical-evidence.md`.
 
 ---
 
-# Parallel workstream — Audio / CarPlay / MOST
+# Phase 4A — CAN / MCU topology capture
 
-**Status: EXPLORATORY**
+**COMPLETE within scope.** The archived physical v5 result has zero mandatory failures and one optional finding. All 22 checksums verified. It supports static analysis of the installed MCU communication library. It does not establish a live vehicle signal or an arbitration ID.
 
-Goal:
+# Phase 4B — Residency
 
-Create a low-latency RoadTop-to-OEM audio path while retaining:
+**BLOCKED.** The sealed run returned `swap_gate_failed` and `controller_exit=none`. Subsequent host, swap and kernel evidence has not established backing-store safety and executable stability for a new run. Leave this work parked. Application research needs no residency experiment.
 
-- NTG5*1;
-- factory MOST architecture;
-- factory amplifier;
-- factory speakers and wiring;
-- OEM settings and vehicle integration.
+# Parallel research
 
-Current research areas:
-
-- RoadTop CarPlay audio-service architecture;
-- media/call/Siri/navigation focus handling;
-- `Use Car's BT Channel`;
-- RoadTop local audio output path;
-- microphone routing;
-- OEM MOST source behaviour.
-
-Current primary hypothesis:
-
-A reversible digital substitution at the factory DAB audio boundary may allow RoadTop programme audio to enter the existing OEM-managed MOST path.
-
-This remains **EXPLORATORY** until the installed hardware and DAB signal boundary are confirmed.
-
-No donor hardware purchase or irreversible modification should be based on this hypothesis alone.
-
----
-
-# Parallel workstream — Mercedes illumination / day-night behaviour
-
-**Status: EXPLORATORY**
-
-Goal:
-
-Make RoadTop day/night behaviour follow the effective OEM Mercedes display day/night decision rather than simply exterior-light state.
-
-Reference firmware currently shows the RoadTop-side translated state:
-
-```text
-HcCar type 8
-
-0x17 -> illumination true / night
-0x18 -> illumination false / day
-```
-
-These are internal RoadTop identifiers, **not Mercedes CAN arbitration IDs**.
-
-Research goals:
-
-- identify the real Mercedes-side source of the OEM day/night decision;
-- determine whether it is available through the existing RoadTop MCU/CAN path;
-- avoid using the driver brightness preference as the day/night trigger;
-- preserve the existing RoadTop downstream dimmer and projection behaviour.
-
----
-
-# Phase 4A — CAN / MCU topology discovery
-
-**Status: PLANNED**
-
-Goal:
-
-Understand the boundary between:
-
-```text
-Mercedes vehicle CAN
-        ↓
-RoadTop CAN decoder / MCU
-        ↓
-Linux device/protocol
-        ↓
-Launcher / application behaviour
-```
-
-Initial work should remain observational.
-
-Do not transmit CAN or send MCU commands merely to discover the protocol.
+- [02 · Illumination](docs/workstreams/w176-illumination.md) seeks a time-aligned input and the first point where automatic selection diverges. A software design is conditional on observable state.
+- [03 · Audio](docs/workstreams/w176-audio.md) separates software activation, electrical support, actual stereo playback and end-to-end delay. Compare alternatives even if native AUX remains unresolved.
 
 ---
 
@@ -419,14 +325,7 @@ Keep:
 
 # Immediate next milestone
 
-The next meaningful milestone is:
-
-> **Prepare Stage-4A topology and Stage-4B residency candidates as separate,
-> independently reviewed payloads; review Stage-4A first.**
-
-Stage-3 does not authorise either physical action. Installed topology,
-persistent-storage safety, and compatibility assumptions remain conservative
-until each next payload passes its own review and physical evidence gate.
+Return one decision for each track. For illumination, name the supported input and the first failing stage, or specify the missing observation. For audio, report the evidence for each AUX prerequisite and the best supported alternative. A well-supported negative result is useful. No USB preparation, target code, coding or hardware modification is scheduled by this roadmap.
 
 ---
 
