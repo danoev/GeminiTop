@@ -1,8 +1,8 @@
-# 03 · Can the factory Panasonic accept RoadTop stereo audio?
+# 03 · Which audio route is playing and how long does it take?
 
-**Active research · 31 December 2026 · Hardware, coding and measured delay**
+**31 December 2026 · Round 2 review complete · Vehicle measurements pending**
 
-The first question is whether the original radio can select and play the RoadTop’s physical stereo output as an independent AUX source. The wider goal is responsive audio through the original Harman Kardon system with factory DAB still on RADIO. Keep MEDIA selection, controls, camera, microphone, prompts and warning priority usable.
+Pause the conventional Quadlock AUX retrofit. The code 522 drawing gives us a reason to stop using the earlier pin assignments. The priority is to identify the current media sender and measure playback delay against factory wired CarPlay. Keep the two sources selectable, with Harman Kardon, DAB on RADIO, controls, camera, microphone, prompts and warning priority intact.
 
 ## Match the radio first
 
@@ -22,39 +22,60 @@ The first question is whether the original radio can select and play the RoadTop
 - **REFERENCE ONLY** — [MBito lists AUX Enable for W176](https://mbito.app/pages/car-models/w176). [KUFATEC excludes code 522 from kit 45944](https://kufatec.com/en/kufatec-complete-set-aux-in-icon-activator-for-mercedes-benz-ntg5/45944). Their claims cover different products. Neither settles this radio. Treat other head units, including W205 HU5 examples, separately.
 - **UNKNOWN** — Exact coding support, a populated line-level input, independent stereo playback and the share of the delay caused by each stage. Current decision **hold further wiring and coding**.
 
-## Review result · genuine stereo AUX remains unproven
+## Identify the sender during normal playback
 
-The .61 request passes through a conditional dispatch. The local send routine can return zero without calling its transmitter. The receive side can pass a status byte to `auxActivationStateSig(int)`. We have no captured reply from the previous attempt. The sender logs its Boolean argument, and the inspected code does not establish an undo operation. Record the RoadTop request, any local status, radio acceptance, persisted readback and OEM selection separately.
+While parked, play familiar local media through the existing setup. Before changing anything, record the iPhone playback destination, the device currently playing on Mercedes **Bluetooth Audio**, and the RoadTop **Use Car’s BT Channel** setting during the same uninterrupted session. Note which unit hosts CarPlay and where any cable goes. Keep device names private. A TEL pairing list cannot identify the active media sender.
 
-[MBito qualifies features by equipment](https://mbito.app/en-gb/pages/features/aux-enable). The available [Mercedes radio drawing](https://www.forum-mercedes.com/img/members/384/Schema-electrique-autoradio-NTG5-.pdf#page=11) and component references reviewed so far have yielded no verified stereo connector map for this revision. The 510/523 drawing cannot establish pins on 522. Whether the input circuitry is fitted remains unknown. We have no supporting evidence for using the CE Adapter Box setting as an AUX switch.
+**REFERENCE ONLY** — The [Road Top family guide, sections 3.21 and 3.22](https://manuals.plus/m/45fe8484366bb793a2c1f7394d0cb25557eab2b61ba8b0b171e76a65974d99c2) describes these modes. Confirm the actual route on .61. If playback switches, observations conflict or only the switch is visible, mark the sender **UNKNOWN**. Leave pairings and settings alone.
 
-**Next parked check, read only.** Record whether a connected vehicle scan offers AUX Enable, including restrictions and any restore information visible before applying. Record the factory MEDIA list, TEL and RADIO options, RoadTop audio settings, current phone destination and the device shown as the Bluetooth sender by Mercedes. Keep original screens private. Stop before spending credits or changing any setting. If absent after a valid scan, close this app route for that configuration. If present, seek support specific to `027207` and an independently verified signal path.
-
-## Remaining hardware and software questions
-
-| Question | Evidence that would advance the decision |
+| Observations during playback | What that would mean for this test |
 |---|---|
-| Can this variant expose AUX? | Connected-app availability and restrictions, matching diagnostic definition or supplier confirmation. Record separately any accepted change, persisted readback and selectable factory MEDIA entry. RoadTop’s own menu is insufficient. |
-| Does an electrical input exist? | Check Mercedes PE82.60-P-2000-97IAC and GF82.60-P-3122KNM for applicability. Compare with the earlier 510/523 drawing only as a control. Require connector identity, viewing direction, left, right, signal return and evidence of a populated path on this revision. An isolated AUX label near video is ambiguous. |
-| Does it play? | Seek a matching demonstration of separate left and right signals on factory AUX with Bluetooth audio and USB conversion excluded. Verify silence on pause, stock volume, DAB reselection and return to MEDIA. |
-| Would it improve responsiveness? | Compare the same trigger across factory wired CarPlay, existing Bluetooth, USB conversion and the isolated RoadTop output where available. Separate media, navigation, Siri and calls. Log repeats, spread, dropouts, ducking, microphone and resume. |
+| Mercedes plays the iPhone, the phone routes to Mercedes and the switch is on | The phone sends media directly to Mercedes. The RoadTop can display CarPlay while its line output is bypassed. |
+| Mercedes plays the RoadTop transmitter, the phone projects to RoadTop and the switch is off | The display sends Bluetooth audio. The relationship between its transmitter and its analogue jack remains unknown. |
+| The phone is connected to factory wired CarPlay and the factory session is active | This is the comparison route. Changing the projection endpoint changes more than the Bluetooth link. |
 
-**Decision rule.** An activation listing alone leaves AUX unproven. Matching radio support and a verified electrical path justify designing a reversible trial. Reserve “working” for isolated stereo playback. Reserve “unsupported” for positive evidence of an applicable exclusion or missing path, scoped to the exact product and revision. Do not infer either result from silence.
+## Measure one event at a time
 
-## If AUX cannot be established
+1. **Check one pilot first.** Start with low volume. Use a local track paused at zero with an identifiable immediate onset. Record the iPhone Play tap and first speaker sound on one clock. A second device can film the tap at normal speed with sound if finger contact is hard to hear. Check tap visibility, audio/video alignment and onset before repeating.
+2. **Match the conditions.** Use the same phone, player, file, control, gain, microphone position and wait. Check that the file plays through both routes. Let connections settle and reconfirm the sender after each switch. Log actual waits and separate warm starts from longer idle starts.
+3. **Collect ten attempts per route.** Run five current, five factory wired, five factory wired and five current. Keep the block order. Record each trial's route, control, tap time, onset time, uncertainty and outcome. Keep missed, clipped and unusable trials in the attempt count and exclude them from numeric delay statistics.
+4. **Measure tap to sound.** Subtract the physical tap time from the first intact onset on the same recording. Use its actual sample rate or original video timestamps. Allow for ambiguous onsets, frame timing, audio/video offset and microphone distance. Report valid and total counts, median, interquartile range, min–max, uncertainty and failures per condition.
+5. **Separate the controls.** If the same session supports both controls, compare iPhone and RoadTop taps in separate blocks with the same sender and event. Time Pause during a steady passage separately from Play or Resume. Record prompt loss, Siri, calls, ducking and recovery separately.
 
-The existing factory wired CarPlay session is the first comparison. No independent MOST150 MEDIA input alongside DAB or compatible replacement with all required functions has been demonstrated for this setup. Before committing to downstream hardware, establish how much delay is already present at the RoadTop output if it is safely accessible. A different radio input cannot remove a delay already present there.
+The project timing cue has sweeps at 0, 300 and 700 ms followed by a steady tone from 1 to 8 seconds. Both channels are identical. A missing first sweep counts as a clipped start. Using the next sweep as the first would inflate the delay. Contributors can use another local track with a known onset if they identify it and use it consistently.
 
-For a future timing report, use a common clock and the same local playback trigger for each route. Record at least ten attempts per event where practical, report median, spread and misses, and identify the actual Bluetooth sender. Test prompt priority and recovery independently. Mark inaccessible outputs as unmeasured.
+**Interpretation.** A faster factory session identifies a practical fallback. The comparison alone cannot assign the difference to Bluetooth, the screen, the radio or the amplifier. A control-specific difference with an unchanged sender justifies examining command handling. To isolate downstream time, first prove that the measured line output actually feeds that route and capture line and speaker simultaneously on one calibrated clock. That interval includes acoustic travel. Leave inaccessible or parallel outputs unmeasured.
 
-Rank alternatives in parallel. For each give the exact part or interface, supported variant, audio direction, independent source selection, retention or losses, delay evidence, UK fitted cost with date, coding and recovery needs. Mark unverified items and disqualifiers explicitly.
+## Why conventional AUX is paused
+
+**CONFIRMED in the drawings** — The [applicability index](https://emdi.app/en/documents/pe8260p2000iac) for Mercedes PE82.60-P-2000-97IAC covers W176 code 522. The Round 2 review covered all eight sheets. These references describe drawing positions only.
+
+| Drawing | Evidence |
+|---|---|
+| [IAC sheet 8, PDF p. 11](https://www.forum-mercedes.com/img/members/384/Schema-electrique-autoradio-NTG5-.pdf#page=11) | At radio A2, AUX and VID each have a separate NC marking across positions 1–4. Neither has outgoing conductors. The reversing camera branch uses F. |
+| [IAC sheet 3, PDF p. 6](https://www.forum-mercedes.com/img/members/384/Schema-electrique-autoradio-NTG5-.pdf#page=6) | B4 and B10 carry MF+ and MF− in an optional microphone circuit. B5 and B11 are NC. |
+| [Earlier 510/523 drawing, IAA sheet 1](https://emdi.app/en/documents/pe8260p2000iaa) | A socket branch assigns stereo audio to B4 and B10. Transferring that pinout to 522 would conflict with the microphone assignment. |
+
+**UNKNOWN** — The drawings leave the internal use of AUX and the cause of the previous failed attempt unresolved. A [related repair board](https://oematic.pl/blog/ntg51-audio20-nie-wlacza-sie-w-ogole/) cannot establish which input components Panasonic populated on this /001 revision.
+
+The .61 request passes through a conditional dispatch. The local send routine can return zero without calling its transmitter. The receive side can pass a status byte to `auxActivationStateSig(int)`. We have no captured reply from the previous attempt or verified undo operation. There is no evidence that CE Adapter Box enables stereo AUX. Leave it off.
+
+## What would reopen AUX research?
+
+- **Software.** [MBito qualifies features by equipment](https://mbito.app/en-gb/pages/features/aux-enable). Independently record the connected read-only result, variant, restrictions and any restore information. Stop before spending credits or applying changes. A locked or incomplete scan is inconclusive. A valid exclusion closes only that app route. An offer still needs evidence for `027207`, dependencies, persistence and restoration.
+- **Hardware.** Require a matching schematic or populated trace, connector orientation, signal direction, left and right channels, returns, shielding, detection and accepted levels. Both software and electrical evidence are prerequisites for proposing a reversible test.
+- **Playback.** To call AUX working, require persistent independent factory MEDIA selection and separate left and right playback with Bluetooth audio and USB conversion excluded. Check volume, mute, pause, sleep, DAB return, controls, prompts, calls, microphone, camera and warning priority.
+
+## Alternatives held pending measurements
+
+No independent MOST150 MEDIA input alongside DAB or compatible replacement with every required function has been demonstrated for this setup. A downstream change cannot recover a late or clipped start already present at its input. If a measured problem justifies reconsidering hardware, document the exact variant, signal direction, independent selection, retained functions, measured delay, dated UK fitted cost, coding and recovery needs.
 
 - Factory wired CarPlay is an existing comparison and fallback. It runs a different projection session.
 - Check whether a separate MOST150 source can be discovered and selected on this Audio 20 while DAB remains intact. An optical amplifier output converter does not establish an input. Connector colour alone does not identify S/PDIF.
 - Evaluate an OEM alternative radio or COMAND retrofit and a genuinely integrated aftermarket replacement. Document harness, amplifier interface, controls, camera, microphone, warning handling, display compatibility and whether the RoadTop would stay.
 - Keep the received Fuba tuner as a deferred bench option. Substituting its programme on RADIO would fail the separate-source requirement. Do not purchase or modify hardware on this basis.
 
-**Deliver** a source-by-source verdict, diagram references, an isolated latency comparison or measurement plan, a ranked alternative table and one next action. Leave CE Adapter Box, current coding, USB media and the optical ring unchanged. No unverified pin assignment, coding operation or disassembly is requested.
+Leave current coding, pairings, USB media and the optical ring unchanged. No disassembly, activation or repinning is requested.
 
 ## Contribute a result
 

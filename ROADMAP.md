@@ -49,7 +49,7 @@ The project must not assume that other Mercedes RoadTop installations share the 
 | Stage 4A v5 | COMPLETE | Installed topology capture and 22 verified checksums |
 | Stage 4B | BLOCKED | The wrapper stopped before the controller ran. No residency result. |
 | [02 · Illumination](docs/workstreams/w176-illumination.md) | IN PROGRESS | Offline review complete. Compare display recovery with lamps held steady. Separately establish access to accepted .61 records before filtering |
-| [03 · Audio](docs/workstreams/w176-audio.md) | IN PROGRESS | Initial review complete. Verify variant support and electrical input separately. Matched delay measurements remain outstanding |
+| [03 · Audio](docs/workstreams/w176-audio.md) | IN PROGRESS | Round 2 drawing review complete. Conventional AUX paused. Verify the media sender, check one recording and compare the current route with factory wired CarPlay |
 | Compatibility layer and deployment | PLANNED | Separate decisions after review, recovery planning and validation |
 
 The two investigations share an installed baseline. Neither waits for the other or for Stage 4B. Keep physical experiments separate so one change cannot mask another. The [platform record](docs/workstreams/w176-platform.md) distinguishes reports from files available on this branch.
@@ -194,7 +194,7 @@ See `docs/platform/w176-stage3-physical-evidence.md`.
 # Parallel research
 
 - [02 · Illumination](docs/workstreams/w176-illumination.md) seeks a time-aligned input and the first point where automatic selection diverges. A software design is conditional on observable state.
-- [03 · Audio](docs/workstreams/w176-audio.md) separates software activation, electrical support, actual stereo playback and end-to-end delay. Compare alternatives even if native AUX remains unresolved.
+- [03 · Audio](docs/workstreams/w176-audio.md) needs matched playback timings and a separate read-only MBito check. Reopen AUX only with evidence of both software support and a populated input on the exact revision. Defer MOST150 development and radio replacement decisions pending measurements.
 
 ---
 

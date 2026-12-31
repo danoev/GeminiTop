@@ -9,7 +9,7 @@
 | Track | What we know | Evidence we need next |
 |---|---|---|
 | [02 · Illumination](docs/workstreams/w176-illumination.md) | **Unresolved.** We found where .61 accepts illumination records. We have no live trace. | A timed comparison of both displays as the cluster brightens with lamps held steady. A separate input trace must include unchanged arrivals. |
-| [03 · Audio](docs/workstreams/w176-audio.md) | **Unproven.** RoadTop has an activation request and a status signal. Panasonic acceptance and stereo playback remain open. | A matching HU5S1 `027207` result, connector drawing or measured route retaining Harman Kardon and DAB. |
+| [03 · Audio](docs/workstreams/w176-audio.md) | **Quadlock AUX paused.** The code 522 drawing shows no analogue stereo connection. The cause of the delay is unknown. | Identify the playing Bluetooth device and compare tap-to-sound times with factory wired CarPlay. |
 
 [01 · Platform](docs/workstreams/w176-platform.md) is parked. Stages 1–3 and the Stage 4A physical capture are complete within their original scopes. Stage 4B stopped before the controller ran. The two research tracks can proceed independently using existing evidence. Any vehicle change requires separate review.
 
@@ -199,7 +199,7 @@ The goal is to select the RoadTop’s saved day or night brightness automaticall
 
 ### 03 · Audio, CarPlay and MOST
 
-The goal is responsive RoadTop audio with factory Harman Kardon, controls and independently selectable DAB. The [audio brief](docs/workstreams/w176-audio.md) starts with Panasonic AUX, distinguishes the RoadTop output from the Mercedes input and specifies what a replacement or independent interface would have to preserve. Donor tuner modification is deferred.
+The goal is responsive RoadTop audio with factory Harman Kardon, controls and independently selectable DAB. The [audio brief](docs/workstreams/w176-audio.md) explains how to distinguish phone Bluetooth from the RoadTop transmitter, compare playback delay and report clipped starts. It also records the wiring evidence needed to reopen Panasonic AUX. Optical interface development and donor modification are deferred.
 
 ---
 
